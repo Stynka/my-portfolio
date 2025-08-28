@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Work — Justyna Janiszewska</title>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="work.css" />
+</head>
+  
+</body>
+</html>
+
+<body>
+  <!-- Intro (vertical scroll) -->
+  <section class="v-section intro">
+    <header class="topbar">
+      <a class="brand" href="index.html">Justyna Janiszewska</a>
+      <nav class="nav">
+        <a href="work.html" aria-current="page">Work</a>
+      </nav>
+    </header>
+
+    <div class="intro-inner">
+      <h1>Work</h1>
+      <p class="lede">Selected projects at the intersection of movement & creative technology.</p>
+      <div class="scroll-cue" aria-hidden="true">Scroll ↓</div>
+    </div>
+  </section>
+
+  <!-- Horizontal scroller (sticky) -->
+  <section class="h-section" id="horizontal">
+    <!-- Sticky viewport layer -->
+    <div class="h-viewport">
+      <!-- The wide track that moves horizontally -->
+      <div class="h-track" id="hTrack">
+        <!-- Panels (add/remove as needed) -->
+        <!-- Project panels -->
+<article class="panel">
+  <div class="panel-image" style="background-image:url('assets/project01.jpg')">
+    <div class="caption">
+      <h2>Project 01</h2>
+      <p>Motion-driven installation</p>
+    </div>
+  </div>
+</article>
+
+<article class="panel">
+  <div class="panel-image" style="background-image:url('assets/project02.jpg')">
+    <div class="caption">
+      <h2>Project 02</h2>
+      <p>Interactive stage piece</p>
+    </div>
+  </div>
+</article>
+
+<article class="panel">
+  <div class="panel-image" style="background-image:url('assets/project03.jpg')">
+    <div class="caption">
+      <h2>Project 03</h2>
+      <p>Site-specific performance tooling</p>
+    </div>
+  </div>
+</article>
+
+<article class="panel">
+  <div class="panel-image" style="background-image:url('assets/project04.jpg')">
+    <div class="caption">
+      <h2>Project 04</h2>
+      <p>Research prototype</p>
+    </div>
+  </div>
+</article>
+
+      </div>
+    </div>
+    <!-- Spacer that provides the vertical scroll distance -->
+    <div class="h-spacer" id="hSpacer" aria-hidden="true"></div>
+  </section>
+
+  <!-- Outro (vertical again) -->
+  <section class="v-section outro">
+    <div class="outro-inner">
+      <h2>Let’s collaborate</h2>
+      <p>Interested in a project or residency? I’m open to commissions, teaching, and creative tech consulting.</p>
+      <a class="cta" href="mailto:hello@example.com">Email me</a>
+    </div>
+  </section>
+
+  <script src="work.js"></script>
+</body>
+</html>

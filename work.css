@@ -1,0 +1,60 @@
+:root{
+  /* Reuse your palette */
+  --bg:#ffc7c2;      /* light pink */
+  --fg:#161616;      /* near black */
+  --muted:#f7f7f1;   /* off-white */
+  --accent:#161616;
+}
+
+* { box-sizing:border-box }
+html, body { height:100%; margin:0; background:var(--bg); color:var(--fg); }
+body { font-family:'IBM Plex Sans', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif; }
+
+/* --- Top bar --- */
+.topbar{
+  position:fixed; inset:0 0 auto 0; height:56px;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:0 16px; z-index:10; backdrop-filter:saturate(120%) blur(6px);
+}
+.brand, .nav a{ color:var(--fg); text-decoration:none; font-weight:700; text-transform:uppercase; letter-spacing:.06em; }
+.nav a[aria-current="page"]{ opacity:.7; }
+
+/* --- Vertical sections --- */
+.v-section{ min-height:100svh; display:grid; place-items:center; padding:72px 20px 40px; }
+.intro-inner, .outro-inner{ max-width:980px; text-align:center; }
+h1{ font-size: clamp(32px, 8vw, 96px); line-height:1.02; margin:18px 0 8px; text-transform:uppercase; }
+.lede{ font-size: clamp(16px,2.2vw,22px); opacity:.9; }
+.scroll-cue{ margin-top:18px; letter-spacing:.1em; text-transform:uppercase; font-size:12px; opacity:.75; }
+.outro h2{ font-size: clamp(24px,5vw,48px); margin:0 0 8px; }
+.outro .cta{ display:inline-block; margin-top:10px; padding:10px 16px; border:1px solid var(--fg); text-decoration:none; color:var(--fg); text-transform:uppercase; font-weight:700; letter-spacing:.06em; }
+
+/* --- Horizontal scroller --- */
+.h-section{ position:relative; }
+.h-viewport{
+  position: sticky; top:0; height:100svh; overflow:hidden;
+  border-block: 1px solid rgba(0,0,0,.06);
+}
+.h-track{
+  display:flex; height:100%; will-change: transform;
+}
+.panel{
+  --bg: var(--bg);
+  --fg: var(--fg);
+  flex: 0 0 100vw; height:100%;
+  display:grid; place-items:center;
+  background:var(--bg); color:var(--fg);
+  border-right:1px solid rgba(0,0,0,.06);
+}
+.panel-inner{ max-width: 780px; padding: 20px; text-align:center; }
+.panel h2{ font-size: clamp(24px,5vw,56px); margin:0 0 8px; text-transform:uppercase; }
+.panel p{ font-size: clamp(14px,2vw,20px); opacity:.9; }
+
+/* Spacer defines vertical scroll length for the horizontal section */
+.h-spacer{ height: 100vh; } /* will be resized by JS to match track width */
+
+/* Subtle preference respect */
+@media (prefers-reduced-motion: reduce){
+  .h-viewport { overflow:auto; position:relative; }
+  .h-track{ transform:none !important; }
+  .h-spacer{ display:none; }
+}

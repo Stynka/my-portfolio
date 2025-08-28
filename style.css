@@ -1,0 +1,101 @@
+:root{
+  --bg:#ffc7c2;      /* light pink */
+  --fg:#161616;      /* near black */
+  --muted:#f7f7f1;   /* off-white */
+  --accent:#161616;  /* strong black text/accent */
+  --hover:#f7f7f1;   /* off-white hover */
+}
+
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;padding:0;overflow:hidden}
+
+body{
+  font-family: 'Roboto', Arial, sans-serif;
+  color:var(--fg);
+  background:var(--bg);
+}
+
+/* Canvas */    
+#scene{
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  display:block;
+  z-index:0;
+  background:var(--bg);
+}
+
+/* Top text */
+.overlay{
+  position:absolute;
+  top:0; left:0; right:0;
+  z-index:1;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+  padding-top:65px;
+}
+
+h1{
+  font-weight:700;
+  font-size: clamp(28px,5vw,48px);
+  margin:0;
+  color:#161616;
+  text-transform:uppercase;
+}
+
+.subtitle{
+  font-size: clamp(14px,3vw,20px);
+  color:var(--fg);
+  margin-top:4px;
+  text-transform:uppercase;
+}
+
+/* ENTER link near bottom */
+.cta-row{
+  position:fixed;
+  bottom:20vh;
+  left:50%;
+  transform:translateX(-50%);
+  display:none; /* shown by JS after particles settle */
+}
+
+.enter-link{
+  appearance:none;
+  border:none;
+  background:none;
+  padding:0;
+  font-weight:800;
+  letter-spacing:.08em;
+  text-transform:lowercase;
+  text-decoration:none;
+  color:var(--accent);
+  cursor:pointer;
+  font-size:clamp(20px,3vw,28px);
+  transition:color .2s ease, opacity .2s ease;
+}
+
+.enter-link:hover{ color:var(--hover); opacity:.95; }
+
+/* ===== Cursor follower (clean) ===== */
+body.cursor-hidden { cursor: none; }
+
+.cursor-follow{
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 40px;           /* <- size here */
+  height: auto;
+  transform: translate(-50%, -50%); /* center on pointer */
+  pointer-events: none;            /* never blocks clicks */
+  z-index: 3;                      /* above canvas + text */
+  opacity: 1;                      /* keep visible; JS can fade if you want */
+  transition: opacity .15s ease, filter .3s ease;
+  image-rendering: -webkit-optimize-contrast;
+  filter: drop-shadow(0 4px 8px rgba(0,0,0,.15)); /* base shadow only */
+  /* Optional: comment out if colours look odd */
+  /* mix-blend-mode: multiply; */
+}
+
